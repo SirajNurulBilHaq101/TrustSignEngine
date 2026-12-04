@@ -1,0 +1,15 @@
+[package]
+name = "ts-ledger"
+description = "Ledger TrustSign: aturan validasi, blok bersegel ML-DSA, penyimpanan redb, replay, audit, verifikasi"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+ts-crypto = { path = "../ts-crypto" }
+ts-types = { path = "../ts-types" }
+redb = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

@@ -1,0 +1,13 @@
+[package]
+name = "ts-kat"
+description = "Uji silang ts-crypto dengan implementasi C referensi pq-crystals/dilithium (folder refrence/, baca-saja)"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+[dependencies]
+ts-crypto = { path = "../ts-crypto" }
+
+[build-dependencies]
+cc = { workspace = true }

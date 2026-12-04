@@ -1,0 +1,17 @@
+[package]
+name = "ts-keystore"
+description = "Penyimpanan kunci TrustSign: seed ML-DSA terenkripsi AES-256-GCM dengan master key"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+ts-crypto = { path = "../ts-crypto" }
+ts-types = { path = "../ts-types" }
+redb = { workspace = true }
+hex = { workspace = true }
+zeroize = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

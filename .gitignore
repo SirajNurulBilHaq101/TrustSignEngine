@@ -1,0 +1,30 @@
+# ── Hasil build Rust ──────────────────────────────────────────
+/target/
+**/*.rs.bk
+
+# ── Data runtime engine ──────────────────────────────────────
+# Berisi ledger, keystore (seed terenkripsi), indeks privat (hash
+# berkas + salt), dan checkpoint. JANGAN pernah di-commit.
+/data/
+*.redb
+*.redb.*
+
+# ── Rahasia: master key, token internal ──────────────────────
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# ── Editor / IDE ─────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+
+# ── Sistem operasi (Windows / OneDrive / macOS) ──────────────
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Catatan: Cargo.lock SENGAJA di-commit (ini aplikasi, bukan library),
+# agar versi pustaka kriptografi yang dipin tetap sama di setiap build.

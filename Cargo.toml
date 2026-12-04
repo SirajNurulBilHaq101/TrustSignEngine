@@ -1,0 +1,76 @@
+[package]
+name = "trustsignengine"
+version = "0.1.0"
+edition = "2024"
+description = "TrustSign node: engine tanda tangan ML-DSA dan ledger dokumen"
+publish = false
+
+[[bin]]
+name = "trustsignengine"
+path = "src/main.rs"
+
+[dependencies]
+ts-api = { path = "crates/ts-api" }
+ts-keystore = { path = "crates/ts-keystore" }
+tokio = { workspace = true }
+axum = { workspace = true }
+dotenvy = { workspace = true }
+
+[workspace]
+resolver = "3"
+members = [
+    ".",
+    "crates/ts-crypto",
+    "crates/ts-types",
+    "crates/ts-ledger",
+    "crates/ts-keystore",
+    "crates/ts-docs",
+    "crates/ts-api",
+    "crates/ts-kat",
+]
+# ts-kat mengompilasi kode C referensi dari ../refrence (butuh compiler C).
+# Tidak ikut `cargo build` / `cargo test` biasa; jalankan: cargo test -p ts-kat
+default-members = [
+    ".",
+    "crates/ts-crypto",
+    "crates/ts-types",
+    "crates/ts-ledger",
+    "crates/ts-keystore",
+    "crates/ts-docs",
+    "crates/ts-api",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+# Kriptografi (dipin; lihat docs/04 §2 tentang CVE-2026-24850)
+ml-dsa = { version = "=0.1.2", features = ["zeroize"] }
+sha3 = "0.12"
+aes-gcm = "0.11.1"
+getrandom = "0.3"
+zeroize = { version = "1", features = ["derive"] }
+# Penyimpanan
+redb = "5.0.1"
+# Dokumen
+lopdf = { version = "0.47", default-features = false }
+qrcode = { version = "0.15", default-features = false }
+rqrr = "0.11"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+# Layanan
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "sync", "time", "net", "signal"] }
+axum = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+hex = "0.4"
+dotenvy = "0.15.7"
+thiserror = "2"
+tempfile = "3"
+cc = "1"
+
+[profile.dev.package."*"]
+# Kriptografi lambat sekali tanpa optimasi; dependensi dioptimasi walau mode dev.
+opt-level = 3

@@ -1,0 +1,25 @@
+[package]
+name = "ts-api"
+description = "Layanan TrustSign: Engine (alur dokumen & tanda tangan) dan API HTTP internal/publik"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+ts-crypto = { path = "../ts-crypto" }
+ts-types = { path = "../ts-types" }
+ts-ledger = { path = "../ts-ledger" }
+ts-keystore = { path = "../ts-keystore" }
+ts-docs = { path = "../ts-docs" }
+tokio = { workspace = true }
+axum = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+base64 = { workspace = true }
+hex = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+tower = { version = "0.5", features = ["util"] }
+image = { workspace = true }
